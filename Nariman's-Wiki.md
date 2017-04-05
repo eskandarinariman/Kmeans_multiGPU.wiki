@@ -1,6 +1,10 @@
 # 5 April
-for calling a kernel its prototype should be defined in c code (header is preferred), then in the body should be in .cu file with extern "C" at the beginning of it.       
+* For calling a kernel its prototype should be defined in c code (header is preferred), then in the body should be in .cu file with extern "C" at the beginning of it.       
 in header: `int callKernel();`          
 in .cu file: `extern "C" int callKernel(){     
     kernel<<<,>>>();          
 }`
+
+* In cuda-aware-MPI we need to set device before initialize the MPI; however, I do not know why should we set device!
+* In order to use cuda-aware-MPI there is no need to modify the code! you can call send and recv for device buffers
+* In building phase nvcc will build .cu and mpicc build the mpi codes, and mpicc used to link these object files; however, for run using mpiexec we need to tell the tool that we are using cuda-aware! 
