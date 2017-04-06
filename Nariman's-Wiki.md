@@ -11,5 +11,8 @@ in .cu file: `extern "C" int callKernel(){
 simple MPI: (it is not using openMPI)    
 `mpiexec -np 2 ./jacobi_cuda_normal_mpi -t 2 1`      
 cuda aware MPI:  
-`MV2_USE_CUDA=1 mpiexec -np 2 --exports=MV2_USE_CUDA ./jacobi_cuda_aware_mpi -t 2 1`
+`MV2_USE_CUDA=1 mpiexec -np 2 --exports=MV2_USE_CUDA ./jacobi_cuda_aware_mpi -t 2 1`b     
+
+* Integeration of MPI and cuda is done. Makefile is provided to make the project   
+* the executable is not tested.
 
